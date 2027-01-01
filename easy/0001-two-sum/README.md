@@ -66,6 +66,15 @@ public:
 };
 ```
 
+## Alternative: hash map
+
+See [solution_hashmap.cpp](solution_hashmap.cpp). At each position, compute the complement (target minus the current number) and look for its index among previously visited values. Only insert the current value after the lookup, so equal numbers can form a pair without reusing an index.
+
+- Expected time: O(n), with a hash map (pathological hash collisions can degrade it).
+- Extra space: O(n), for previously visited values.
+- No judge runtime or memory metrics have been recorded for this alternative.
+- [Standalone regression tests](test.cpp) compare both implementations against the examples and edge cases.
+
 ---
 
 [View on LeetCode](https://leetcode.com/problems/two-sum/)
