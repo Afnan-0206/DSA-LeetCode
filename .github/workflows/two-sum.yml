@@ -1,0 +1,23 @@
+name: Two Sum regression
+on:
+  pull_request:
+    paths:
+      - 'easy/0001-two-sum/**'
+      - '.github/workflows/two-sum.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'easy/0001-two-sum/**'
+      - '.github/workflows/two-sum.yml'
+permissions:
+  contents: read
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile original and optimized solution
+        run: g++ -std=c++17 -Wall -Wextra -fsanitize=undefined -fno-sanitize-recover=undefined easy/0001-two-sum/test.cpp -o "$RUNNER_TEMP/two-sum-test"
+      - name: Run assertions
+        run: '"$RUNNER_TEMP/two-sum-test"'
