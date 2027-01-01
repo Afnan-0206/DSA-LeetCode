@@ -7,6 +7,7 @@ A learning notebook of C++ practice solutions, organized by problem difficulty. 
 | Problem | Difficulty | Current approach | Time | Extra space |
 | --- | --- | --- | --- | --- |
 | [1. Two Sum](easy/0001-two-sum/README.md) · [C++ code](easy/0001-two-sum/solution.cpp) | Easy | Check each unordered pair | O(n²) | O(1) |
+| [Two Sum alternative](easy/0001-two-sum/solution_hashmap.cpp) | Easy | Lookup earlier values by complement | Expected O(n) | O(n) |
 
 ## Learn from Two Sum
 
@@ -24,7 +25,14 @@ To check syntax locally with a C++17 compiler, without modifying the historical 
 printf '#include <vector>\nusing namespace std;\n#include "easy/0001-two-sum/solution.cpp"\n' | g++ -std=c++17 -x c++ -fsyntax-only -
 ```
 
-There is not yet a standalone regression suite. The recorded LeetCode runtime and memory results in the problem notes describe the original submission, not a new local benchmark.
+Run the original and optimized implementations together with the standalone regression harness:
+
+```sh
+g++ -std=c++17 -Wall -Wextra easy/0001-two-sum/test.cpp -o /tmp/two-sum-test
+/tmp/two-sum-test
+```
+
+The harness validates distinct in-range indices and their sum, independent of return order. The recorded LeetCode runtime and memory results in the problem notes describe the original submission, not a new local benchmark.
 
 ## Add a problem
 
